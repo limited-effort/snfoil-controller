@@ -18,13 +18,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `if:` and `unless:` options for deserializer `attribute`, `attributes`, `belongs_to`, `has_one` and `has_many`. Pass a method name or a proc; it receives the input hash, and the field is skipped when the condition fails.
+- `if:` and `unless:` options for deserializer `attribute`, `attributes`, `belongs_to`, `has_one` and `has_many`. Pass a method name as a Symbol, or a proc. It receives the input hash (for JSONAPI deserializers, the whole resource object with `id`, `attributes` and `relationships`), and the field is skipped when the condition fails.
 
 ## [1.1.2] - 2023-01-30
 
 ### Changed
 
-- No longer depends on `jsonapi-serializer`. The gem never used it.
+- No longer depends on `jsonapi-serializer`. The gem never used it. Apps that relied on getting it through this gem need to add it to their own Gemfile.
 
 ### Fixed
 
@@ -47,7 +47,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `namespace:` option for deserializer `attribute` and `attributes`, to read a value nested under the given keys (for example `attribute :rank, namespace: [:military_information]`).
+- `namespace:` option for deserializer `attribute`, `attributes`, `belongs_to`, `has_one` and `has_many`, to read a value nested under the given keys (for example `attribute :rank, namespace: [:military_information]`).
 
 ### Fixed
 
@@ -63,11 +63,11 @@ Initial release. ([#1](https://github.com/limited-effort/snfoil-controller/pull/
 - `SnFoil::Controller`, a concern built on `SnFoil::Context` with `context`, `serializer`, `deserializer` and `endpoint` class methods. `endpoint` defines `setup_*` and `process_*` intervals and renders with the given block or `with:` method.
 - `SnFoil::Controller#serialize`, `#deserialize` and `#run_context`.
 - `SnFoil::Deserializer::JSON` and `SnFoil::Deserializer::JSONAPI`, with `attribute`, `attributes`, `belongs_to`, `has_one`, `has_many` and `key_transform`.
-- Require Ruby 2.7 or newer, `activesupport` 5.2.6 or newer, `snfoil-context` 1.x and `jsonapi-serializer` 2.2.
+- Require Ruby 2.7 or newer, `activesupport` 5.2.6 or newer, `snfoil-context` 1.x and `jsonapi-serializer` `~> 2.2`.
 
 ### Known issues
 
 - `SnFoil::Controller#run_context` raises `ArgumentError`.
-- `to_hash` and `to_h` on deserializers raise `#parse not implemented`, so `SnFoil::Controller#deserialize` fails unless a `deserialize` block or `deserialize_with` method is given.
+- `to_hash` and `to_h` on deserializers raise `#parse not implemented`, so `SnFoil::Controller#deserialize` fails for a configured deserializer unless a `deserialize` block or `deserialize_with` method is given.
 
 Both are fixed in 1.0.1.
