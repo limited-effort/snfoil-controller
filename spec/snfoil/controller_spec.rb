@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'ostruct'
 
 RSpec.describe SnFoil::Controller do
   subject(:including_class) { Class.new ControllerSpecClass }
