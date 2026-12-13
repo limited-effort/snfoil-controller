@@ -15,6 +15,7 @@
 # limitations under the License.
 
 require 'active_support/concern'
+require 'active_support/core_ext/module/redefine_method'
 require_relative 'json'
 
 module SnFoil
@@ -38,10 +39,6 @@ module SnFoil
           input.map { |d| apply_transforms(data_id({}, d), d) }
         end
 
-        def to_hash
-          parse
-        end
-
         alias_method :to_hash, :parse
         alias_method :to_h, :parse
 
@@ -61,6 +58,8 @@ module SnFoil
           output
         end
 
+        # These override SnFoil::Deserializer::JSON's transforms, which are defined on the same class
+        silence_redefinition_of_method :parse_attribute_transform
         def parse_attribute_transform(output, input, key, **options)
           value = find_attribute(input[:attributes], key, **options)
           return output if value.nil?
@@ -68,6 +67,7 @@ module SnFoil
           output.merge key => value
         end
 
+        silence_redefinition_of_method :parse_has_one_transform
         def parse_has_one_transform(output, input, key, deserializer:, **options)
           resource_data = find_relationship(input, key, **options)
           return output unless resource_data
@@ -76,6 +76,7 @@ module SnFoil
           output
         end
 
+        silence_redefinition_of_method :parse_has_many_transform
         def parse_has_many_transform(output, input, key, deserializer:, **options)
           resource_data = find_relationships(input, key, **options)
           return output unless resource_data
