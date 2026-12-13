@@ -95,6 +95,26 @@ RSpec.describe SnFoil::Deserializer::JSON do
       end
     end
   end
+
+  describe 'when included' do
+    around do |example|
+      verbose = $VERBOSE
+      $VERBOSE = true
+      example.run
+    ensure
+      $VERBOSE = verbose
+    end
+
+    it 'does not warn about redefined methods' do
+      expect { Class.new { include SnFoil::Deserializer::JSON } }.not_to output.to_stderr
+    end
+  end
+
+  describe '#to_hash' do
+    it 'returns the parsed value' do
+      expect(deserializer.new(request, **config).to_hash).to eq deserializer.new(request, **config).parse
+    end
+  end
 end
 
 class MiscJsonDeserializer

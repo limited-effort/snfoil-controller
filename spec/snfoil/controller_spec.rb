@@ -549,6 +549,20 @@ RSpec.describe SnFoil::Controller do
       end
     end
   end
+
+  describe 'when included' do
+    around do |example|
+      verbose = $VERBOSE
+      $VERBOSE = true
+      example.run
+    ensure
+      $VERBOSE = verbose
+    end
+
+    it 'does not warn about redefined methods' do
+      expect { Class.new { include SnFoil::Controller } }.not_to output.to_stderr
+    end
+  end
 end
 
 class ControllerSpecClass

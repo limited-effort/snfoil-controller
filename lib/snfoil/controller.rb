@@ -15,6 +15,7 @@
 # limitations under the License.
 
 require 'active_support/concern'
+require 'active_support/core_ext/module/redefine_method'
 require 'snfoil/context'
 
 module SnFoil
@@ -43,6 +44,8 @@ module SnFoil
       include SnFoil::Context
 
       module_eval do
+        # SnFoil::Context defines an entity reader on the same class
+        silence_redefinition_of_method :entity
         def entity
           @entity ||= if defined? current_entity
                         current_entity
