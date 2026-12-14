@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.description   = 'A context-like experience for your controllers'
   spec.homepage      = 'https://github.com/limited-effort/snfoil-controller'
   spec.license       = 'Apache-2.0'
-  spec.required_ruby_version = '>= 3.3'
+  spec.required_ruby_version = '>= 3.4'
 
   spec.metadata['homepage_uri'] = spec.homepage
   spec.metadata['source_code_uri'] = spec.homepage
@@ -28,6 +28,6 @@ Gem::Specification.new do |spec|
   spec.executables   = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
 
-  spec.add_dependency 'activesupport', '>= 5.2.6'
+  spec.add_dependency 'activesupport', '>= 8.1.4.1'
   spec.add_dependency 'snfoil-context', '>= 1.0.1', '< 2.0'
 end

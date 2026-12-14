@@ -46,8 +46,8 @@ module SnFoil
           (@snfoil_attribute_transforms ||= {})[key] = options.merge(transform_type: :attribute, block: block)
         end
 
-        def attributes(*fields, **options, &block)
-          fields.each { |field| attribute(field, **options, &block) }
+        def attributes(*fields, **options, &)
+          fields.each { |field| attribute(field, **options, &) }
         end
 
         def belongs_to(key, deserializer:, **options, &block)
